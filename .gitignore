@@ -1,0 +1,13 @@
+
+# Simulation executables
+alu_sim
+half_adder_sim
+simulation/*.vvp
+simulation/*.out
+
+# Waveform files
+*.vcd
+
+# Temporary files
+*.log
+*.tmp
