@@ -73,3 +73,9 @@ These are generic Yosys synthesis statistics, not final ASIC or FPGA implementat
 
 ## Author
 ECE Student | RTL Design and VLSI Enthusiast
+
+## Simulation Waveform
+
+The waveform below shows the ALU inputs, control signals, output result, and zero flag during simulation.
+
+![ALU Waveform](docs/ALU_Waveform.png)
