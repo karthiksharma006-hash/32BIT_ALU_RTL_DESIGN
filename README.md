@@ -98,3 +98,29 @@ functional behavior across all test cases.
 Detailed ALU architecture, input/output signals, and operation mapping:
 
 [View ALU Architecture](docs/ALU_Architecture.md)
+
+## Tools & Technologies
+
+- Verilog HDL
+- Icarus Verilog – Simulation
+- GTKWave – Waveform Analysis
+- Verilator – RTL Linting
+- Yosys – Logic Synthesis
+- Git & GitHub – Version Control
+
+## Project Structure
+
+- `rtl/` – ALU RTL source code
+- `testbench/` – Directed and randomized testbenches
+- `simulation/` – Simulation files
+- `synthesis/` – Synthesized netlist and reports
+- `docs/` – Architecture and verification documentation
+
+## Verification Summary
+
+- Directed tests: 14 passed
+- Randomized tests: 200 passed
+- Functional coverage: All 10 operations exercised
+- Lint: Passed
+- Synthesis: Successful
+- Post-synthesis simulation: 14 passed
