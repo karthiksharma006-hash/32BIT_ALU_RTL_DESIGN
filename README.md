@@ -99,9 +99,12 @@ Connects the ALU and Register File into a combined RTL design.
 | Register File basic tests | 5 passed |
 | Register File advanced tests | 34 passed |
 | Datapath basic tests | 4 passed |
+| Datapath advanced tests | 10 passed |
 | Verilator lint | 0 warnings |
 
-*Advanced datapath test results are pending final confirmation.*
+**Overall:** All listed verification tests passed.
+
+Advanced datapath simulation results: [View Results](docs/datapath_advanced_results.txt)
 
 ## 7. Synthesis Results
 
