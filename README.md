@@ -92,3 +92,9 @@ independently simulated using Icarus Verilog.
 
 The synthesized netlist maintains the expected
 functional behavior across all test cases.
+
+## Architecture
+
+Detailed ALU architecture, input/output signals, and operation mapping:
+
+[View ALU Architecture](docs/ALU_Architecture.md)
