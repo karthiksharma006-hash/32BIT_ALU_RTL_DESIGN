@@ -18,3 +18,8 @@ simulation/*.out
 .vscode/
 .DS_Store
 Thumbs.db
+# Additional compiled simulation executables
+alu_coverage_sim
+alu_random_sim
+
+simulation/*_sim

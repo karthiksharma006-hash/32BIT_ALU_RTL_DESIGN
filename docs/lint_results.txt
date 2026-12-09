@@ -1,0 +1,12 @@
+32-BIT ALU RTL DESIGN
+VERILATOR LINT RESULTS
+
+Tool: Verilator 5.055
+Top Module: datapath
+
+Command:
+verilator_bin.exe --lint-only -Wall -Wno-fatal --top-module datapath rtl/alu.v rtl/register_file.v rtl/datapath.v
+
+Result: PASSED
+Warnings: 0
+Errors: 0

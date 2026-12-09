@@ -1,0 +1,23 @@
+32-BIT ALU RTL DESIGN
+SYNTHESIS RESULTS
+
+Tool: Yosys 0.71+134
+Top Module: datapath
+
+Synthesis Status: Completed
+Netlist Verification: Completed
+
+Synthesis Statistics:
+Total Cells: 7302
+AND Cells: 3825
+MUX Cells: 285
+NOT Cells: 1728
+OR Cells: 1424
+XOR Cells: 40
+
+Submodules:
+1. ALU
+2. Register File
+
+Generated Netlist:
+synthesis/datapath_synthesized.v
