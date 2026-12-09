@@ -1,7 +1,9 @@
-
 # Simulation executables
 alu_sim
+alu_synth_sim
 half_adder_sim
+
+# Simulation output
 simulation/*.vvp
 simulation/*.out
 
@@ -12,10 +14,7 @@ simulation/*.out
 *.log
 *.tmp
 
-# Simulation executables
-alu_synth_sim
-alu_sim
-half_adder_sim
-
-# Waveform files
-*.vcd
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
