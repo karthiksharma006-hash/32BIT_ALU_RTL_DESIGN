@@ -1,21 +1,28 @@
+# 32-Bit ALU & Integrated Datapath Design
 
-# 32-Bit ALU RTL Design
+A modular 32-bit digital datapath implemented using Verilog HDL, featuring an Arithmetic Logic Unit (ALU), Register File, and integrated Datapath.
 
-## Project Overview
-A 32-bit Arithmetic Logic Unit (ALU) designed using Verilog HDL.
+The project follows an RTL design and verification workflow using open-source EDA tools.
 
-The ALU performs arithmetic, logical, comparison, and shift operations. The design is verified using a self-checking Verilog testbench and synthesized using Yosys.
+## 1. Project Overview
 
-## Features
+This project implements a modular 32-bit ALU-based datapath.
+
+The design is divided into three major RTL modules:
+
+- 32-bit Arithmetic Logic Unit
+- Register File
+- Integrated Datapath
+
+## 2. ALU Features
+
 - 32-bit input and output datapath
-- 10 ALU operations
+- 10 arithmetic and logical operations
 - Zero flag generation
-- Combinational RTL design
-- Self-checking testbench with 14 test cases
-- Simulation using Icarus Verilog
-- Synthesis using Yosys
+- Signed comparison
+- Logical and arithmetic shifting
 
-## ALU Operations
+### Supported ALU Operations
 
 | Control | Operation |
 |---|---|
@@ -30,97 +37,113 @@ The ALU performs arithmetic, logical, comparison, and shift operations. The desi
 | 1000 | Shift Right Logical |
 | 1001 | Shift Right Arithmetic |
 
-## Project Structure
+## 3. Design Modules
+
+### ALU
+Performs arithmetic, logical, comparison, and shift operations.
+
+### Register File
+Provides the register storage functionality used by the datapath.
+
+### Integrated Datapath
+Connects the ALU and Register File into a combined RTL design.
+
+## 4. Tools & Technologies
+
+| Tool | Purpose |
+|---|---|
+| Verilog HDL | RTL development |
+| VS Code | Code editing |
+| Icarus Verilog | Simulation |
+| GTKWave | Waveform analysis |
+| Yosys | Logic synthesis |
+| Verilator | RTL linting |
+| Git & GitHub | Version control |
+
+## 5. Project Directory Structure
 
 ```text
 32BIT_ALU_RTL_DESIGN/
+│
 ├── rtl/
-│   └── alu.v
+│   ├── alu.v
+│   ├── register_file.v
+│   └── datapath.v
+│
 ├── testbench/
+│   ├── datapath_tb.v
+│   ├── datapath_advanced_tb.v
+│   ├── register_file_tb.v
+│   ├── register_file_advanced_tb.v
 │   └── alu_tb.v
+│
 ├── simulation/
+│
 ├── synthesis/
-│   └── alu_synthesized.v
+│   └── datapath_synthesized.v
+│
 ├── docs/
+│   ├── lint_results.txt
+│   └── synthesis_results.txt
+│
+├── .gitignore
 └── README.md
 ```
 
-## Tools Used
-- Verilog HDL
-- Icarus Verilog
-- GTKWave
-- Yosys
-- Visual Studio Code
+## 6. Verification Summary
 
-## Verification Results
-- Total test cases: 14
-- Passed: 14
-- Failed: 0
+| Verification | Result |
+|---|---|
+| ALU directed tests | 14 passed |
+| ALU randomized tests | 200 passed |
+| Register File basic tests | 5 passed |
+| Register File advanced tests | 34 passed |
+| Datapath basic tests | 4 passed |
+| Verilator lint | 0 warnings |
 
-## Synthesis Results
-- Generic cells: 23
-- Public wires: 5
-- Public wire bits: 101
-- Yosys structural check: 0 problems reported
+*Advanced datapath test results are pending final confirmation.*
 
-These are generic Yosys synthesis statistics, not final ASIC or FPGA implementation results.
+## 7. Synthesis Results
 
-## Future Improvements
-- Integrate the ALU into a register-file datapath
-- Develop a control unit
-- Build a complete 32-bit RISC-V processor
-- Perform FPGA implementation and timing analysis
+Tool: Yosys
 
-## Author
-ECE Student | RTL Design and VLSI Enthusiast
+Top module: `datapath`
 
-## Simulation Waveform
+| Generic Cell Type | Count |
+|---|---:|
+| AND | 3,825 |
+| MUX | 285 |
+| NOT | 1,728 |
+| OR | 1,424 |
+| XOR | 40 |
+| **Total** | **7,302** |
 
-The waveform below shows the ALU inputs, control signals, output result, and zero flag during simulation.
+These are generic synthesis cell counts, not final FPGA resource utilization or ASIC physical area.
 
-![ALU Waveform](docs/ALU_Waveform.png)
+## 8. Lint Results
 
-## Post-Synthesis Verification
+Tool: Verilator 5.055
 
-The Yosys-generated synthesized netlist was
-independently simulated using Icarus Verilog.
+- Top module: datapath
+- Lint status: Passed
+- Warnings: 0
+- Errors: 0
 
-- Total test cases: 14
-- Passed: 14
-- Failed: 0
-- Result: ALL TESTS PASSED
+## 9. Future Improvements
 
-The synthesized netlist maintains the expected
-functional behavior across all test cases.
+- Add a dedicated control unit.
+- Develop a complete processor datapath.
+- Explore FPGA implementation.
+- Perform timing analysis.
+- Explore power and area optimization.
 
-## Architecture
+## 10. Author
 
-Detailed ALU architecture, input/output signals, and operation mapping:
+Karthik Nanda Gopal Uppaluru
 
-[View ALU Architecture](docs/ALU_Architecture.md)
+ECE Student | RTL Design & VLSI Enthusiast
+## Integrated Datapath Architecture
 
-## Tools & Technologies
+The following diagram illustrates the connection between the Register File, ALU, and Write-back Multiplexer.
 
-- Verilog HDL
-- Icarus Verilog – Simulation
-- GTKWave – Waveform Analysis
-- Verilator – RTL Linting
-- Yosys – Logic Synthesis
-- Git & GitHub – Version Control
-
-## Project Structure
-
-- `rtl/` – ALU RTL source code
-- `testbench/` – Directed and randomized testbenches
-- `simulation/` – Simulation files
-- `synthesis/` – Synthesized netlist and reports
-- `docs/` – Architecture and verification documentation
-
-## Verification Summary
-
-- Directed tests: 14 passed
-- Randomized tests: 200 passed
-- Functional coverage: All 10 operations exercised
-- Lint: Passed
-- Synthesis: Successful
-- Post-synthesis simulation: 14 passed
+![Integrated Datapath Architecture](docs/DATAPATH_Architecture.png)
