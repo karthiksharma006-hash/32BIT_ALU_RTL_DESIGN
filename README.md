@@ -79,3 +79,16 @@ ECE Student | RTL Design and VLSI Enthusiast
 The waveform below shows the ALU inputs, control signals, output result, and zero flag during simulation.
 
 ![ALU Waveform](docs/ALU_Waveform.png)
+
+## Post-Synthesis Verification
+
+The Yosys-generated synthesized netlist was
+independently simulated using Icarus Verilog.
+
+- Total test cases: 14
+- Passed: 14
+- Failed: 0
+- Result: ALL TESTS PASSED
+
+The synthesized netlist maintains the expected
+functional behavior across all test cases.

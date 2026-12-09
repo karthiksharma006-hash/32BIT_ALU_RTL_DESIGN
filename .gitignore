@@ -11,3 +11,11 @@ simulation/*.out
 # Temporary files
 *.log
 *.tmp
+
+# Simulation executables
+alu_synth_sim
+alu_sim
+half_adder_sim
+
+# Waveform files
+*.vcd
